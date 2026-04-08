@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manuscritos de Enoque — Área de Membros</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Crimson+Pro:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Philosopher:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============================================================
+     ECRÃ DE LOGIN
+     ============================================================ -->
+<div id="loginScreen">
+  <div class="login-box">
+    <h1 class="login-logo">Manuscritos de Enoque</h1>
+    <p class="login-sub">Área de Membros</p>
+    <input type="password" class="login-field" id="passField" placeholder="Insira a sua senha de acesso" autocomplete="off">
+    <button class="login-btn" onclick="tryLogin()">Entrar</button>
+    <p class="login-error" id="loginError"></p>
+    <p class="login-footer">Recebeu a senha no e-mail de confirmação da compra.</p>
+  </div>
+</div>
+
+<!-- ============================================================
+     ECRÃ DE BOAS-VINDAS
+     ============================================================ -->
+<div id="welcomeScreen">
+  <div class="welcome-content">
+    <h2>Bem-vindo aos Manuscritos de Enoque.</h2>
+    <p>O que vai encontrar aqui não está disponível em mais nenhum lugar.</p>
+    <p>Utilize auscultadores para a experiência completa.</p>
+    <p class="welcome-tip">🎧 Comece pelo Protocolo dos 7 Dias — um módulo por dia.</p>
+  </div>
+</div>
+
+<!-- ============================================================
+     APP PRINCIPAL
+     ============================================================ -->
+<div id="app">
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <span class="nav-logo">Manuscritos de Enoque</span>
+    <div class="nav-right">
+      <div class="nav-timer" id="navTimer">🎧 <span id="timerDisplay">0:00</span></div>
+      <button class="night-btn" id="nightBtn" onclick="toggleNight()" title="Modo Noite">🌙</button>
+    </div>
+  </nav>
+
+  <main class="main">
+
+    <!-- Destaque / Hero -->
+    <div class="featured">
+      <p class="featured-label">Comece aqui</p>
+      <h2>Protocolo dos 7 Dias</h2>
+      <p class="featured-meta">Um módulo por dia · Frequências sagradas · Transformação progressiva</p>
+      <div class="featured-day">
+        <span>Dia</span>
+        <select id="daySelect"></select>
+        <span>de 7</span>
+      </div>
+      <br>
+      <button class="btn-play-main" onclick="selectAudio('protocolo_528')">▶ Iniciar Sessão de Hoje</button>
+    </div>
+
+    <!-- Detalhe do áudio seleccionado -->
+    <div class="audio-detail" id="audioDetail">
+      <div class="detail-header">
+        <h3 id="detailTitle"></h3>
+        <button class="detail-close" onclick="closeDetail()">✕</button>
+      </div>
+      <p class="detail-desc" id="detailDesc"></p>
+      <p class="detail-rec" id="detailRec"></p>
+    </div>
+
+    <!-- Container dos módulos (preenchido pelo script.js) -->
+    <div id="modulesContainer"></div>
+
+    <!-- Secção "Porquê estas frequências?" -->
+    <div class="why-section" id="whySection">
+      <div class="why-toggle" onclick="document.getElementById('whySection').classList.toggle('open')">
+        <h3>📖 Porquê estas frequências?</h3>
+        <span class="why-icon">+</span>
+      </div>
+      <div class="why-content">
+        <p>As frequências utilizadas nesta plataforma baseiam-se na escala de solfejo — um conjunto de tonalidades que remontam a tradições musicais antigas. A cimática, estudada por Ernst Chladni no século XVIII e aprofundada por Hans Jenny no século XX, demonstrou que o som cria padrões geométricos em materiais físicos. Embora a investigação científica sobre os efeitos específicos destas frequências no corpo humano seja ainda limitada, diversos estudos sugerem que a exposição a sons de baixa frequência pode induzir estados de relaxamento e facilitar a meditação. Os áudios desta plataforma foram concebidos como ferramentas de contemplação e bem-estar — não como substitutos de tratamento médico.</p>
+      </div>
+    </div>
+
+    <!-- Secção de Upsell -->
+    <section class="upsell-section">
+      <p class="upsell-label">🔒 Conteúdo Exclusivo</p>
+
+      <div class="upsell-card">
+        <div class="upsell-head">
+          <span class="upsell-icon">📜</span>
+          <div>
+            <p class="upsell-meta">Edição Integral</p>
+            <h3>Os Manuscritos de Enoque</h3>
+          </div>
+        </div>
+        <p>Os três Livros de Enoque (I, II e III) na íntegra, em PDF, com tradução completa e notas de contexto. Acompanhados de três vídeos exclusivos onde cada livro é narrado e contextualizado.</p>
+        <div class="upsell-tags">
+          <span class="upsell-tag">📄 3 Livros em PDF</span>
+          <span class="upsell-tag">🎬 3 Vídeos Narrados</span>
+          <span class="upsell-tag">📥 Download permanente</span>
+        </div>
+        <div class="video-locked-grid">
+          <div class="video-locked">
+            <img src="https://i.ytimg.com/vi/wfQJQ5QVi70/hqdefault.jpg" alt="">
+            <div class="video-locked-overlay">
+              <span class="video-locked-icon">🔒</span>
+              <span class="video-locked-title">Livro I — Os Vigilantes</span>
+            </div>
+          </div>
+          <div class="video-locked">
+            <img src="https://i.ytimg.com/vi/b_fH9T7M7Rg/hqdefault.jpg" alt="">
+            <div class="video-locked-overlay">
+              <span class="video-locked-icon">🔒</span>
+              <span class="video-locked-title">Livro II — Os Segredos</span>
+            </div>
+          </div>
+          <div class="video-locked">
+            <img src="https://i.ytimg.com/vi/o4esbsEBbtA/hqdefault.jpg" alt="">
+            <div class="video-locked-overlay">
+              <span class="video-locked-icon">🔒</span>
+              <span class="video-locked-title">Livro III — Os Palácios</span>
+            </div>
+          </div>
+        </div>
+        <a href="#" class="btn-unlock">🔓 Desbloquear Manuscritos Completos</a>
+      </div>
+
+      <div class="upsell-card">
+        <div class="upsell-head">
+          <span class="upsell-icon">🎧</span>
+          <div>
+            <p class="upsell-meta">Versão Narrada</p>
+            <h3>Os Manuscritos Falados</h3>
+          </div>
+        </div>
+        <p>O Livro de Enoque inteiro lido em voz alta, capítulo a capítulo. Mais de 6 horas de narração contínua.</p>
+        <div class="upsell-tags">
+          <span class="upsell-tag">🎙️ 6+ horas</span>
+          <span class="upsell-tag">📖 Capítulo a capítulo</span>
+          <span class="upsell-tag">🔊 Áudio MP3</span>
+        </div>
+        <a href="#" class="btn-unlock">🔓 Desbloquear Audiobook</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>© 2025 Manuscritos de Enoque — Todos os direitos reservados</footer>
+
+  <!-- Player fixo no fundo -->
+  <div class="player-bar" id="playerBar">
+    <div class="player-info">
+      <p class="p-name" id="playerName">—</p>
+      <p class="p-hz" id="playerHz">—</p>
+    </div>
+    <div class="player-controls">
+      <button class="p-btn" id="playPauseBtn" onclick="togglePlayPause()">▶</button>
+    </div>
+    <div class="player-progress">
+      <div class="progress-bar" id="progressBar" onclick="seekAudio(event)">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <span class="player-time" id="playerTime">0:00 / 0:00</span>
+    </div>
+    <div class="waveform">
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+  </div>
+
+  <!-- Notificação de upsell -->
+  <div class="upsell-notif" id="upsellNotif">
+    <button class="notif-close" onclick="closeNotif()">✕</button>
+    <p>Está a gostar da experiência? Descubra os textos que inspiraram estas frequências.</p>
+    <a href="#">→ Ver Manuscritos de Enoque</a>
+  </div>
+
+</div><!-- fim #app -->
+
+<!-- Toast de desbloqueio de módulo -->
+<div class="unlock-toast" id="unlockToast">
+  <div class="unlock-toast-title">🔓 Novo Módulo Desbloqueado</div>
+  <div class="unlock-toast-sub" id="unlockToastSub"></div>
+</div>
+
+<!-- Player de áudio (oculto) -->
+<audio id="audioPlayer" preload="metadata"></audio>
+
+<!-- Script principal -->
+<script src="script.js"></script>
+
+</body>
+</html>
